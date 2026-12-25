@@ -1,0 +1,6 @@
+{
+  "distilbert": {"code": "m1", "repo": "distilbert/distilbert-base-multilingual-cased", "revision": "45c032ab32cc946ad88a166f7cb282f58c753c2e", "licence": "apache-2.0", "may_be_published": true, "int8_megabytes": 135.4},
+  "electra-vi": {"code": "m2", "repo": "NlpHUST/electra-base-vn", "revision": "e52ff405b922a64778f843d0c75f4df7147fcdfa", "licence": "apache-2.0", "may_be_published": true, "int8_megabytes": 134.3},
+  "visobert": {"code": "m3", "repo": "uitnlp/visobert", "revision": "80164d176be1df83c1c6ded102ae222efa10d6fb", "licence": "none stated", "may_be_published": false, "int8_megabytes": 98.2},
+  "mmbert-small": {"code": "m4", "repo": "jhu-clsp/mmBERT-small", "revision": "abc32620dd4f6ab06f5fbe905dc25f310618e09f", "licence": "mit", "may_be_published": true, "int8_megabytes": 142.1}
+}

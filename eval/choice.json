@@ -1,0 +1,20 @@
+{
+  "split": "dev",
+  "chosen": "m2-d12-s0",
+  "backbone": "NlpHUST/electra-base-vn",
+  "licence_of_backbone": "apache-2.0",
+  "int8_bytes": 134320297,
+  "passes_dev_rule": true,
+  "test_split_opened": false,
+  "int8_bytes_of_tied_backbone": {
+    "jhu-clsp/mmBERT-small": 142096920
+  },
+  "final_eval_models_sha256": {
+    "both": "7cfce272bd096697373103ef77ad002a790e2642eb604ab02ca22862a41e61ad",
+    "phone": "f9bc64d17eefaec2e92628a9adbbd1a9c4e4cef70fa0ea0c02c7303560496143",
+    "clothing": "2ebb6a95e204918f550dcca3b991eec14758ba46458438827b4a67a5f93020b0",
+    "both.s1": "dfe539c647cf8938d56d6586412f8fcc4dece7c6873349b577dfc71b4a7aafe6",
+    "both.s2": "e2da57979a91ebee803675455f6f64d81f60ac93c19cf75f11af88c14ff0e9b2"
+  },
+  "final_eval_llm_sample": 100
+}
