@@ -1,0 +1,110 @@
+{
+  "phone": {
+    "name": "UIT-ViSD4SA",
+    "url": "https://github.com/kimkim00/UIT-ViSD4SA",
+    "terms": "No licence file. The paper (arXiv 2110.07833) states the data is freely available for research purposes.",
+    "archive_sha256": "7f2be37374148df2409c0c04b466e5b91ef1076a9809ec89847cf7061649cf77",
+    "reviews_published": {
+      "train": 7785,
+      "dev": 1112,
+      "test": 2225
+    },
+    "reviews_kept": {
+      "train": 7767,
+      "dev": 1111,
+      "test": 2224
+    },
+    "spans_kept": {
+      "train": 24709,
+      "dev": 3578
+    },
+    "review_groups_shared_between_splits": {
+      "train_dev": 4,
+      "train_test": 5,
+      "dev_test": 1
+    },
+    "repeated_review_groups": 20,
+    "repeated_groups_with_different_labels": 8,
+    "pairs_in_train": {
+      "BATTERY#negative": 1355,
+      "BATTERY#neutral": 286,
+      "BATTERY#positive": 2294,
+      "CAMERA#negative": 648,
+      "CAMERA#neutral": 271,
+      "CAMERA#positive": 1255,
+      "DESIGN#negative": 371,
+      "DESIGN#neutral": 46,
+      "DESIGN#positive": 1074,
+      "FEATURES#negative": 1760,
+      "FEATURES#neutral": 99,
+      "FEATURES#positive": 918,
+      "GENERAL#negative": 974,
+      "GENERAL#neutral": 262,
+      "GENERAL#positive": 4382,
+      "PERFORMANCE#negative": 1816,
+      "PERFORMANCE#neutral": 272,
+      "PERFORMANCE#positive": 2704,
+      "PRICE#negative": 220,
+      "PRICE#neutral": 233,
+      "PRICE#positive": 540,
+      "SCREEN#negative": 409,
+      "SCREEN#neutral": 41,
+      "SCREEN#positive": 512,
+      "SER&ACC#negative": 413,
+      "SER&ACC#neutral": 36,
+      "SER&ACC#positive": 1425,
+      "STORAGE#negative": 18,
+      "STORAGE#neutral": 18,
+      "STORAGE#positive": 57
+    },
+    "comment_level_agreement_with_visfd": {
+      "reviews_compared": 7385,
+      "identical_pair_sets": 0.468,
+      "pair_jaccard": 0.7027
+    }
+  },
+  "clothing": {
+    "name": "ViCloABSA",
+    "url": "https://github.com/quochungvnu24/ViCloABSA",
+    "terms": "README: published for research purposes only, not for commercial use.",
+    "archive_sha256": "88d2489f47b59cf4b605d11e15b8ff3c594bf91ddb41a5edbe7c4f1699bb6638",
+    "reviews_published": {
+      "train": 5000,
+      "dev": 1000,
+      "test": 1000
+    },
+    "reviews_kept": {
+      "train": 4991,
+      "dev": 999,
+      "test": 998
+    },
+    "spans_kept": {
+      "train": 12249,
+      "dev": 2455
+    },
+    "review_groups_shared_between_splits": {
+      "train_dev": 2,
+      "train_test": 3,
+      "dev_test": 1
+    },
+    "repeated_review_groups": 9,
+    "repeated_groups_with_different_labels": 3,
+    "pairs_in_train": {
+      "DESIGN#negative": 638,
+      "DESIGN#neutral": 234,
+      "DESIGN#positive": 1280,
+      "GENERAL#negative": 269,
+      "GENERAL#neutral": 159,
+      "GENERAL#positive": 2557,
+      "MATERIAL#negative": 753,
+      "MATERIAL#neutral": 333,
+      "MATERIAL#positive": 2362,
+      "PRICE#negative": 33,
+      "PRICE#neutral": 226,
+      "PRICE#positive": 1152,
+      "SER&ACC#negative": 236,
+      "SER&ACC#neutral": 51,
+      "SER&ACC#positive": 1966
+    }
+  }
+}

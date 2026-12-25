@@ -1,0 +1,75 @@
+{
+  "model": "qwen3:4b-instruct",
+  "prompt": "one instruction, no worked examples",
+  "split": "dev",
+  "reviews": 100,
+  "answers_not_readable": 1,
+  "seconds_per_review": 14.85,
+  "hardware": "Apple M1, 16 GB",
+  "scores": {
+    "aspect": {
+      "micro": {
+        "f1": 0.818,
+        "ci95": [
+          0.7742,
+          0.8581
+        ]
+      },
+      "macro": {
+        "f1": 0.8061,
+        "ci95": [
+          0.7378,
+          0.8446
+        ]
+      }
+    },
+    "pair": {
+      "micro": {
+        "f1": 0.7213,
+        "ci95": [
+          0.669,
+          0.7677
+        ]
+      },
+      "macro": {
+        "f1": 0.5544,
+        "ci95": [
+          0.4649,
+          0.6123
+        ]
+      }
+    },
+    "span_overlap": {
+      "micro": {
+        "f1": 0.5452,
+        "ci95": [
+          0.4896,
+          0.5966
+        ]
+      },
+      "macro": {
+        "f1": 0.4603,
+        "ci95": [
+          0.3682,
+          0.52
+        ]
+      }
+    },
+    "span_exact": {
+      "micro": {
+        "f1": 0.3328,
+        "ci95": [
+          0.2739,
+          0.3921
+        ]
+      },
+      "macro": {
+        "f1": 0.2962,
+        "ci95": [
+          0.2197,
+          0.3439
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,25 @@
+VN Review Insights
+Copyright 2026 Tran Ly Nhat Hao
+
+Source code: Apache License 2.0 (see LICENSE).
+
+Model weights: NON-COMMERCIAL, FOR RESEARCH ONLY. This covers every weight file and vocabulary in this repository or
+served by the page (web/models/tagger/), because they are learnt from:
+  - UIT-ViSD4SA (https://github.com/kimkim00/UIT-ViSD4SA): no licence file; its paper states it is freely available
+    for research purposes.
+  - ViCloABSA (https://github.com/quochungvnu24/ViCloABSA): research purposes only, no commercial use.
+The Apache License above does not apply to the weights.
+The same holds for web/data/sample-results.json, which is what those weights read on the page's sample reviews.
+
+The served model is a word tagger fine-tuned from NlpHUST/electra-base-vn (Apache-2.0, revision
+e52ff405b922a64778f843d0c75f4df7147fcdfa), stored with 8-bit weights.
+
+Other pretrained bases measured and not served, each under its own licence at the revision in scripts/backbones.json:
+  - distilbert/distilbert-base-multilingual-cased: Apache-2.0
+  - jhu-clsp/mmBERT-small: MIT
+  - uitnlp/visobert: no licence stated; its weights are not published.
+
+Libraries: ONNX Runtime Web (MIT), Hugging Face tokenizers.js (Apache-2.0).
+Fonts used by the page: Dela Gothic One and Reddit Sans (SIL OFL, licences in web/fonts). The Be Vietnam Pro files that are
+still in web/fonts are not used by the page and keep their SIL OFL licence (web/fonts/OFL.txt).
+Diagram icons: Tabler Icons (MIT).

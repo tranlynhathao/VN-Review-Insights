@@ -1,0 +1,13 @@
+__pycache__/
+.DS_Store
+*.log
+node_modules/
+/data
+._*
+BRIEF-noi-bo.md
+STATUS.md
+PRODUCT.md
+DESIGN.md
+web/models/dev/
+web/vendor/
+cards/

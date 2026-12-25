@@ -1,0 +1,186 @@
+{
+  "method": "one pass over 50 sampled reviews per dataset (fixed seed, training split), not checked a second time",
+  "phone": {
+    "reviews_sampled": 50,
+    "with_wrong_label": 4,
+    "with_missed_opinion": 1,
+    "share_with_any_problem": 0.1,
+    "share_with_any_problem_ci95": [
+      0.043,
+      0.214
+    ],
+    "findings": [
+      {
+        "id": "phone-train-7031",
+        "kind": "wrong_label",
+        "note": "one neutral span covers both praise and an overheating complaint"
+      },
+      {
+        "id": "phone-train-30",
+        "kind": "missed_opinion",
+        "note": "clear overall praise has no label"
+      },
+      {
+        "id": "phone-train-2509",
+        "kind": "wrong_label",
+        "note": "market segment labelled as an opinion on price"
+      },
+      {
+        "id": "phone-train-6068",
+        "kind": "wrong_label",
+        "note": "storage capacity labelled DESIGN instead of STORAGE"
+      },
+      {
+        "id": "phone-train-5128",
+        "kind": "wrong_label",
+        "note": "advice to update the software labelled as praise for performance"
+      }
+    ],
+    "sample_ids": [
+      "phone-train-938",
+      "phone-train-3221",
+      "phone-train-7031",
+      "phone-train-6224",
+      "phone-train-4051",
+      "phone-train-4938",
+      "phone-train-4236",
+      "phone-train-2262",
+      "phone-train-251",
+      "phone-train-2567",
+      "phone-train-7046",
+      "phone-train-5588",
+      "phone-train-6086",
+      "phone-train-4250",
+      "phone-train-1391",
+      "phone-train-30",
+      "phone-train-4611",
+      "phone-train-7116",
+      "phone-train-0",
+      "phone-train-1683",
+      "phone-train-676",
+      "phone-train-7141",
+      "phone-train-1893",
+      "phone-train-5923",
+      "phone-train-5737",
+      "phone-train-2509",
+      "phone-train-7421",
+      "phone-train-2491",
+      "phone-train-4128",
+      "phone-train-1671",
+      "phone-train-6563",
+      "phone-train-5242",
+      "phone-train-4921",
+      "phone-train-7784",
+      "phone-train-4507",
+      "phone-train-1905",
+      "phone-train-6068",
+      "phone-train-1103",
+      "phone-train-3587",
+      "phone-train-2637",
+      "phone-train-1028",
+      "phone-train-5411",
+      "phone-train-1065",
+      "phone-train-3773",
+      "phone-train-5128",
+      "phone-train-4274",
+      "phone-train-4985",
+      "phone-train-299",
+      "phone-train-1107",
+      "phone-train-2601"
+    ]
+  },
+  "clothing": {
+    "reviews_sampled": 50,
+    "with_wrong_label": 4,
+    "with_missed_opinion": 2,
+    "share_with_any_problem": 0.12,
+    "share_with_any_problem_ci95": [
+      0.056,
+      0.238
+    ],
+    "findings": [
+      {
+        "id": "clothing-train-4938",
+        "kind": "wrong_label",
+        "note": "'colour is correct' labelled negative"
+      },
+      {
+        "id": "clothing-train-30",
+        "kind": "wrong_label",
+        "note": "praise for the fabric labelled GENERAL instead of MATERIAL"
+      },
+      {
+        "id": "clothing-train-0",
+        "kind": "wrong_label",
+        "note": "'worth the price' labelled GENERAL instead of PRICE"
+      },
+      {
+        "id": "clothing-train-2511",
+        "kind": "missed_opinion",
+        "note": "opinion on the fabric has no label"
+      },
+      {
+        "id": "clothing-train-2603",
+        "kind": "wrong_label",
+        "note": "'not as described' labelled neutral"
+      },
+      {
+        "id": "clothing-train-4407",
+        "kind": "missed_opinion",
+        "note": "opinions on fabric and colour have no label"
+      }
+    ],
+    "sample_ids": [
+      "clothing-train-940",
+      "clothing-train-3223",
+      "clothing-train-4052",
+      "clothing-train-4938",
+      "clothing-train-4237",
+      "clothing-train-2264",
+      "clothing-train-251",
+      "clothing-train-2569",
+      "clothing-train-4251",
+      "clothing-train-1392",
+      "clothing-train-30",
+      "clothing-train-4612",
+      "clothing-train-0",
+      "clothing-train-1683",
+      "clothing-train-677",
+      "clothing-train-1894",
+      "clothing-train-2511",
+      "clothing-train-2493",
+      "clothing-train-4129",
+      "clothing-train-1671",
+      "clothing-train-4921",
+      "clothing-train-4508",
+      "clothing-train-1906",
+      "clothing-train-1105",
+      "clothing-train-3589",
+      "clothing-train-2639",
+      "clothing-train-1030",
+      "clothing-train-1067",
+      "clothing-train-3774",
+      "clothing-train-4275",
+      "clothing-train-4985",
+      "clothing-train-299",
+      "clothing-train-1109",
+      "clothing-train-2603",
+      "clothing-train-4407",
+      "clothing-train-365",
+      "clothing-train-2024",
+      "clothing-train-1332",
+      "clothing-train-4888",
+      "clothing-train-2636",
+      "clothing-train-3148",
+      "clothing-train-640",
+      "clothing-train-1677",
+      "clothing-train-950",
+      "clothing-train-1624",
+      "clothing-train-744",
+      "clothing-train-3491",
+      "clothing-train-281",
+      "clothing-train-1503",
+      "clothing-train-4325"
+    ]
+  }
+}

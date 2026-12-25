@@ -1,0 +1,49 @@
+{
+  "near_duplicate": "Jaccard of character 5-grams of the accent-free text >= 0.8",
+  "domains": {
+    "phone": {
+      "tagging_ceiling_on_dev": {
+        "aspect": 1.0,
+        "pair": 1.0,
+        "span_overlap": 1.0,
+        "span_exact": 0.9899
+      },
+      "near_duplicates": {
+        "dev_reviews_near_a_train_review": [
+          3,
+          1111
+        ],
+        "test_reviews_near_a_train_review": [
+          4,
+          2224
+        ],
+        "test_reviews_near_a_dev_review": [
+          0,
+          2224
+        ]
+      }
+    },
+    "clothing": {
+      "tagging_ceiling_on_dev": {
+        "aspect": 0.9985,
+        "pair": 0.9985,
+        "span_overlap": 0.9961,
+        "span_exact": 0.9929
+      },
+      "near_duplicates": {
+        "dev_reviews_near_a_train_review": [
+          3,
+          999
+        ],
+        "test_reviews_near_a_train_review": [
+          3,
+          998
+        ],
+        "test_reviews_near_a_dev_review": [
+          0,
+          998
+        ]
+      }
+    }
+  }
+}
