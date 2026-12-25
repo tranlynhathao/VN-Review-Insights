@@ -6,7 +6,7 @@ Paste or drop Vietnamese product reviews and see, for each aspect such as batter
 
 **Live demo:** https://tranlynhathao.github.io/VN-Review-Insights/
 
-<p align="center"><img src="docs/img/demo.png" width="830" alt="The page in Vietnamese: a box with sixteen sample reviews, then one band per aspect, praise in pink on the left and complaints in blue on the right, filled with the words of the reviews."></p>
+<p align="center"><img src="docs/img/demo.png" width="830" alt="The page in Vietnamese, one screen: on the left a table of ten aspects with complaint bars to the left of an axis and praise bars to the right, each with the words customers used; on the right the sixteen sample reviews with the clauses that were read tinted and named."></p>
 
 The sixteen sample reviews are read in advance with the same model, so the page shows them at once. Your own text needs the model, 150.6 MB fetched once.
 
@@ -113,6 +113,6 @@ No dataset text is in this repository; the sample reviews on the page were writt
 - [UIT-ViSD4SA](https://github.com/kimkim00/UIT-ViSD4SA): no licence file.
 - [ViCloABSA](https://github.com/quochungvnu24/ViCloABSA): no commercial use.
 - [UIT-ViSFD](https://github.com/LuongPhan/UIT-ViSFD): research purposes; used only to measure agreement between annotations.
-- Dela Gothic One and Reddit Sans fonts: SIL Open Font License (`web/fonts/OFL-DelaGothicOne.txt`, `web/fonts/OFL-RedditSans.txt`).
+- Reddit Sans font: SIL Open Font License (`web/fonts/OFL-RedditSans.txt`).
 - [electra-base-vn](https://huggingface.co/NlpHUST/electra-base-vn): Apache-2.0.
-- The Be Vietnam Pro files in `web/fonts` are not used by the page; SIL Open Font License (`web/fonts/OFL.txt`).
+- The Be Vietnam Pro and Dela Gothic One files in `web/fonts` are not used by the page; SIL Open Font License (`web/fonts/OFL.txt`, `web/fonts/OFL-DelaGothicOne.txt`).

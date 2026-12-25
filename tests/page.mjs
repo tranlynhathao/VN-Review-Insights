@@ -15,7 +15,7 @@ const { origin } = server;
 const browser = await chromium.launch();
 
 try {
-  for (const [name, viewport] of [['desktop', { width: 1440, height: 900 }], ['phone', { width: 390, height: 844 }]]) {
+  for (const [name, viewport] of [['desktop', { width: 1440, height: 900 }], ['wide', { width: 2560, height: 1355 }], ['phone', { width: 390, height: 844 }]]) {
     const page = await browser.newPage({ viewport });
     const problems = [];
     const outside = [];
@@ -26,52 +26,81 @@ try {
     page.on('request', (r) => !r.url().startsWith(origin) && !r.url().startsWith('blob:') && outside.push(r.url()));
 
     await page.goto(origin);
-    await page.waitForSelector('#rows li');
+    await page.waitForSelector('#rows tr');
     assert.ok((await page.textContent('#model-notice')).includes(`cần tải mô hình ${size} một lần`), 'the size is named before anything is fetched');
-    assert.match(await page.textContent('#source'), /tính sẵn bằng chính mô hình này/);
+    assert.match(await page.textContent('#model-notice'), /phi thương mại, phục vụ nghiên cứu/i);
     await page.click('#sample');
-    await page.click('#run');
     await page.waitForLoadState('networkidle');
     assert.deepEqual(asked.filter(heavy), [], 'the sample reviews are shown without the model');
-    for (const where of ['#model-notice', 'footer']) assert.match(await page.textContent(where), /phi thương mại, phục vụ nghiên cứu/i);
-    assert.match(await page.textContent('#results-title'), /^16 đánh giá/);
-    assert.ok(await page.locator('.side .clause').count() > 10, 'the bands are filled with the words of the reviews');
-    await page.waitForFunction(() => !document.querySelector('#flight'));
-    const uneven = await page.evaluate(() => [...document.querySelectorAll('.band')].filter((band) => {
-      const parts = [...band.children].map((p) => ({ n: Number(p.querySelector('.count').textContent), w: p.offsetWidth }));
-      const all = parts.reduce((n, p) => n + p.n, 0);
-      return parts.some((p) => Math.abs(p.w - Math.max(47, (band.offsetWidth * p.n) / all)) > 14);
-    }).length);
-    assert.equal(uneven, 0, 'each part is as wide as its share');
-    const spilled = await page.evaluate(() => [...document.querySelectorAll('.words')].filter((w) => !w.hidden && (w.firstElementChild.scrollWidth > w.clientWidth + 1 || w.firstElementChild.scrollHeight > w.clientHeight + 1)).length);
-    assert.equal(spilled, 0, 'no word runs over the edge of its part');
-    if (shots) await page.screenshot({ path: join(shots, `${name}.png`), fullPage: true });
+    assert.equal(await page.textContent('#total'), '16 đánh giá');
+    assert.equal(await page.locator('#quotes li').count(), 16);
 
-    const part = page.locator('.side.negative').first();
-    const expected = (await part.locator('.count').textContent()).trim();
-    await part.locator('.count').click();
-    assert.equal(String(await page.locator('#quotes li').count()), expected, 'the number opens that many reviews');
-    assert.equal(await part.getAttribute('aria-expanded'), 'true');
-    if (shots) await page.screenshot({ path: join(shots, `${name}-open.png`), fullPage: true });
-    const clause = part.locator('.clause').last();
-    const said = await clause.textContent();
-    await clause.click();
-    assert.equal((await page.locator('#quotes li').first().locator('mark').first().textContent()).trim(), said, 'the clause that was clicked comes first');
-    await page.click('#close');
-    assert.equal(await page.isVisible('#evidence'), false);
+    // A tool, not a poster: small type, and on a desktop the whole overview without scrolling the page.
+    const look = await page.evaluate(() => {
+      const shown = [...document.querySelectorAll('body *')].filter((e) => e.offsetParent && !e.children.length && e.textContent.trim());
+      return {
+        sizes: [...new Set(shown.map((e) => parseFloat(getComputedStyle(e).fontSize)))],
+        hidden: [...document.querySelectorAll('#rows tr')].filter((r) => r.getBoundingClientRect().bottom > document.querySelector('.foot').getBoundingClientRect().top).length,
+        scrolls: document.documentElement.scrollHeight - innerHeight,
+      };
+    });
+    assert.ok(Math.max(...look.sizes) <= 20 && look.sizes.length <= 5, `type sizes ${look.sizes}`);
+    if (name !== 'phone') assert.deepEqual([look.hidden, look.scrolls], [0, 0], 'every aspect is seen without scrolling');
+    if (shots) await page.screenshot({ path: join(shots, `${name}.png`), fullPage: name === 'phone' });
+
+    // Bars are to scale, and a number opens exactly that many reviews.
+    const uneven = await page.evaluate(() => {
+      const bars = [...document.querySelectorAll('.fill')].map((f) => ({ n: Number(f.parentElement.querySelector('.count').textContent), w: f.offsetWidth }));
+      const unit = Math.max(...bars.map((b) => b.w / b.n));
+      return bars.filter((b) => Math.abs(b.w - b.n * unit) > 2 + b.n).length;
+    });
+    assert.equal(uneven, 0, 'each bar is as long as its number');
+    for (const part of await page.locator('#rows .side button').all()) {
+      const expected = Number(await part.locator('.count').textContent());
+      await part.click();
+      assert.equal(await page.locator('#quotes li').count(), expected, 'the number opens that many reviews');
+      assert.ok(await page.locator('#quotes mark:not(.other)').count() >= expected);
+    }
+    await page.click('#clear');
+    await page.locator('#filters button').first().click();
+    assert.equal(await page.locator('#quotes li').count(), 16);
+    await page.fill('#search', 'MÀN HINH');
+    assert.equal(await page.locator('#quotes li').count(), 2, 'search ignores case and accents');
+    await page.fill('#search', 'xe đạp');
+    assert.match(await page.textContent('#empty-text'), /Không có đánh giá nào chứa “xe đạp”/);
+    await page.click('#reset');
+    assert.equal(await page.locator('#quotes li').count(), 16);
+    await page.selectOption('#sort', 'positive');
+    assert.equal(await page.locator('#rows th').first().textContent(), 'Nhận xét chung');
+
+    // Writing: an empty box is answered beside the box, Escape gives the old text back.
+    await page.click('#compose');
+    const before = await page.inputValue('#paste');
+    await page.fill('#paste', '');
+    await page.click('#run');
+    assert.match(await page.textContent('#compose-error'), /Chưa có đánh giá nào/);
+    await page.press('#paste', 'Escape');
+    assert.equal(await page.isVisible('#composer'), false);
+    await page.click('#compose');
+    assert.equal(await page.inputValue('#paste'), before);
+    await page.click('#cancel');
+    await page.click('#about-open');
+    assert.match(await page.textContent('#about'), /81,9.*73,4.*83,5.*75,1/s);
+    await page.keyboard.press('Escape');
 
     const long = 'Giao hàng chậm quá, shop không trả lời, máy thì đẹp, màn hình sáng rõ, pin dùng cả ngày, giá cũng rẻ';
+    await page.click('#compose');
     await page.fill('#paste', `Pin trâu lắm\n${long} <img src=x onerror=alert(1)>\nasdf qwer <img src=x onerror=alert(1)>`);
     await page.click('#run');
-    await page.waitForFunction(() => document.querySelector('#results-title').textContent.startsWith('3 '), null, { timeout: 600000 });
+    await page.waitForFunction(() => document.querySelector('#total').textContent.startsWith('3 '), null, { timeout: 600000 });
     assert.ok(asked.some(heavy), 'own text is read with the model');
     assert.ok((await page.textContent('#model-text')).includes(`Đã tải mô hình (${size}, 100%)`));
-    assert.doesNotMatch(await page.textContent('#source'), /tính sẵn/);
-    assert.match(await page.textContent('#odd-title'), /^1 dòng không chấm/, 'nonsense is left unjudged and shown');
-    await page.click('#odd-title');
-    assert.match(await page.locator('#odd-lines li').textContent(), /^asdf qwer/);
-    for (const p of await page.locator('.side').all()) await p.locator('.count').click();
-    assert.equal(await page.locator('#results img').count(), 0, 'review text is never parsed as HTML');
+    await page.locator('#filters .odd').click();
+    assert.equal(await page.locator('#quotes li').count(), 1, 'nonsense is left unjudged and shown');
+    assert.match(await page.locator('#quotes li').textContent(), /asdf qwer.*Không chấm/);
+    assert.equal(await page.isVisible('#odd-hint'), true);
+    await page.locator('#filters button').first().click();
+    assert.equal(await page.locator('main img').count(), 0, 'review text is never parsed as HTML');
 
     if (name === 'desktop') {
       // A long file: the count goes up while it is read, and the page keeps drawing.
@@ -90,9 +119,12 @@ try {
       await page.evaluate(() => { window.gap = 0; });
       await page.waitForFunction(() => window.said.has('Đang đọc 800 / 1.500…'), null, { timeout: 600000 });
       assert.ok(await page.evaluate(() => window.gap) < 1000, 'the page stays responsive while a file is read');
-      await page.waitForFunction(() => document.querySelector('#results-title').textContent.startsWith('1.500 '), null, { timeout: 600000 });
-      await page.locator('.side.negative .count').first().click();
-      assert.equal(await page.locator('#quotes li').count(), 30);
+      await page.waitForFunction(() => document.querySelector('#total').textContent.startsWith('1.500 '), null, { timeout: 600000 });
+      assert.equal(await page.isVisible('#column-wrap'), true);
+      await page.locator('#rows .side.negative button').first().click();
+      assert.equal(await page.locator('#quotes li').count(), 60);
+      await page.evaluate(() => { document.querySelector('#list').scrollTop = 1e6; });
+      await page.waitForFunction(() => document.querySelectorAll('#quotes li').length >= 120);
       if (shots) await page.screenshot({ path: join(shots, `${name}-1500.png`) });
     }
 
@@ -114,7 +146,8 @@ try {
   let online = false;
   await context.route('**/model.int8.onnx.part01', (route) => (online ? route.continue() : route.abort('internetdisconnected')));
   await page.goto(origin);
-  await page.waitForSelector('#rows li');
+  await page.waitForSelector('#rows tr');
+  await page.click('#compose');
   await page.fill('#paste', 'Pin trâu lắm');
   await page.click('#run');
   await page.waitForSelector('#retry:visible', { timeout: 600000 });
@@ -122,7 +155,7 @@ try {
   if (shots) await page.screenshot({ path: join(shots, 'offline.png') });
   online = true;
   await page.click('#retry');
-  await page.waitForFunction(() => document.querySelector('#results-title').textContent.startsWith('1 '), null, { timeout: 600000 });
+  await page.waitForFunction(() => document.querySelector('#total').textContent.startsWith('1 '), null, { timeout: 600000 });
   assert.equal(await page.isVisible('#retry'), false);
   console.log('network lost and back: ok');
   await context.close();

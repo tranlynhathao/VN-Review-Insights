@@ -8,6 +8,9 @@ export const ASPECT_NAMES = {
   GENERAL: 'Nhận xét chung', MATERIAL: 'Chất liệu',
 };
 
+// For searching: without case and accents.
+export const plain = (text) => text.normalize('NFD').replace(/\p{M}/gu, '').replace(/[đĐ]/g, 'd').toLowerCase();
+
 export function fromLines(text) {
   return text.split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
 }

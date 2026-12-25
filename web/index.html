@@ -3,72 +3,124 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#ff8fb8">
+  <meta name="theme-color" content="#ffffff">
   <title>Khách khen gì, chê gì</title>
   <meta name="description" content="Dán hoặc thả tệp đánh giá tiếng Việt, xem khía cạnh nào được khen, khía cạnh nào bị chê, kèm câu khách viết. Chạy ngay trong trình duyệt.">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; base-uri 'none'; form-action 'none'">
   <link rel="icon" href="favicon.svg">
-  <link rel="preload" href="fonts/dela-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/reddit400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="app.css">
   <script type="module" src="app.js"></script>
 </head>
 <body>
-  <header id="masthead">
-    <h1><span class="ink positive"><b>Khách khen gì</b></span><span class="sr">, </span><span class="ink neutral" aria-hidden="true"></span><span class="ink negative"><b>chê gì</b></span></h1>
+  <header class="bar">
+    <h1>Khách khen gì, chê gì</h1>
+    <nav aria-label="Dữ liệu và thông tin">
+      <button type="button" class="quiet" id="about-open">Cách đo</button>
+      <a class="quiet" href="https://github.com/tranlynhathao/VN-Review-Insights">Mã nguồn</a>
+      <button type="button" id="sample">Câu mẫu</button>
+      <label class="button" for="file">Mở tệp<input type="file" id="file" accept=".txt,.csv,.tsv,text/plain,text/csv"></label>
+      <button type="button" class="primary" id="compose">Nhập đánh giá</button>
+    </nav>
   </header>
 
-  <main>
-    <section class="input" aria-labelledby="input-title">
-      <div class="about">
-        <h2 id="input-title">Đánh giá của bạn</h2>
-        <p>Đưa đánh giá vào, câu khen chạy sang bên hồng, câu chê sang bên xanh, xếp theo từng khía cạnh. Chữ của bạn không rời khỏi máy này.</p>
+  <main id="work">
+    <section class="pane" id="overview" aria-labelledby="overview-title">
+      <div class="pane-head">
+        <h2 id="overview-title">Tổng quan<span class="total" id="total"></span></h2>
+        <label class="field">Xếp theo
+          <select id="sort">
+            <option value="negative">bị chê nhiều nhất</option>
+            <option value="positive">được khen nhiều nhất</option>
+            <option value="all">được nhắc nhiều nhất</option>
+          </select>
+        </label>
+        <button type="button" id="export">Tải bảng (CSV)</button>
       </div>
-      <div class="desk">
-        <label for="paste" class="sr">Dán đánh giá, mỗi dòng một đánh giá</label>
-        <div class="drop" id="drop">
-          <textarea id="paste" rows="4" spellcheck="false" placeholder="Dán vào đây, mỗi dòng một đánh giá. Hoặc kéo tệp .txt hay .csv thả vào ô này."></textarea>
-        </div>
-        <div class="actions">
-          <button type="button" id="run" class="primary">Đọc đánh giá</button>
-          <label class="file">Chọn tệp<input type="file" id="file" accept=".txt,.csv,.tsv,text/plain,text/csv"></label>
-          <button type="button" id="sample">Xem câu mẫu</button>
-          <label class="column" id="column-wrap" hidden>Cột chứa đánh giá <select id="column"></select></label>
-          <p class="status" id="status" role="status" aria-live="polite"></p>
-        </div>
-      </div>
-      <div class="notice" id="model-notice">
-        <p role="status"><span id="model-text">Đang mở trang…</span></p>
-        <progress id="model-bar" max="100" value="0" aria-label="Tiến độ tải mô hình" hidden></progress>
-        <button type="button" id="retry" hidden>Tải lại</button>
-        <p class="terms">Mô hình này phi thương mại, phục vụ nghiên cứu.</p>
+      <div class="scroll">
+        <table id="aspects">
+          <thead>
+            <tr>
+              <th scope="col">Khía cạnh</th>
+              <th scope="col" class="negative"><span class="key"><svg aria-hidden="true"><use href="#down"/></svg>Chê</span></th>
+              <th scope="col" class="positive"><span class="key"><svg aria-hidden="true"><use href="#up"/></svg>Khen</span></th>
+              <th scope="col" class="neutral">Trung lập</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <p class="note" id="overview-note"></p>
       </div>
     </section>
 
-    <section class="results" id="results" aria-labelledby="results-title" hidden>
-      <div class="results-head">
-        <h2 id="results-title"></h2>
-        <p><span id="source"></span> Bề rộng mỗi màu theo số đánh giá; chỗ hai mực chồng nhau là trung lập. Bấm vào một màu để đọc nguyên văn.</p>
-        <button type="button" id="export">Tải bảng (CSV)</button>
+    <section class="pane" id="reviews" aria-labelledby="reviews-title">
+      <div class="pane-head">
+        <h2 id="reviews-title" tabindex="-1">Đánh giá</h2>
+        <button type="button" class="chip" id="clear" hidden></button>
+        <label class="field" id="column-wrap" hidden>Cột <select id="column"></select></label>
+        <label class="search"><span class="sr">Tìm trong đánh giá</span><input type="search" id="search" placeholder="Tìm trong đánh giá" autocomplete="off" spellcheck="false"></label>
       </div>
-      <ol id="rows"></ol>
-      <p class="silent" id="silent"></p>
-      <details class="silent" id="odd" hidden>
-        <summary id="odd-title"></summary>
-        <p>Mô hình chỉ học đánh giá điện thoại và quần áo. Gặp chữ lạ nó đoán bừa, nên trang bỏ qua các dòng này:</p>
-        <ul id="odd-lines"></ul>
-      </details>
-      <div id="evidence" hidden aria-live="polite" aria-labelledby="evidence-title">
-        <div class="evidence-head"><h3 id="evidence-title" tabindex="-1"></h3><button type="button" id="close">Đóng</button></div>
-        <ul id="quotes"></ul>
+      <div class="filters" id="filters" role="group" aria-label="Lọc đánh giá"></div>
+      <div class="working" id="working" hidden><span id="status" role="status" aria-live="polite"></span><progress id="read-bar" max="1" value="0" aria-label="Tiến độ đọc"></progress></div>
+      <p class="hint" id="odd-hint" hidden>Mô hình chỉ học đánh giá điện thoại và quần áo. Dòng có quá nhiều chữ lạ thì trang không chấm, vì nó sẽ đoán bừa.</p>
+      <div class="scroll" id="list" tabindex="0" role="region" aria-label="Danh sách đánh giá">
+        <ol id="quotes"></ol>
+        <div class="empty" id="empty" hidden><p id="empty-text"></p><button type="button" id="reset">Bỏ lọc</button></div>
         <button type="button" id="more" hidden>Xem thêm</button>
       </div>
+      <form class="compose" id="composer" hidden>
+        <label for="paste">Mỗi dòng một đánh giá</label>
+        <textarea id="paste" spellcheck="false" placeholder="Pin dùng được hai ngày nhưng sạc hơi chậm&#10;Vải mát, giao hàng nhanh"></textarea>
+        <p class="hint">Hoặc kéo tệp .txt, .csv thả vào trang. Chữ của bạn không rời khỏi máy này.</p>
+        <p class="error" id="compose-error" role="alert" hidden></p>
+        <div class="actions">
+          <button type="submit" class="primary" id="run">Đọc đánh giá</button>
+          <button type="button" id="cancel">Hủy</button>
+        </div>
+      </form>
     </section>
   </main>
 
-  <footer>
-    <p>Máy đọc sai là chuyện có thật: hãy bấm vào màu và đọc câu gốc trước khi quyết định. Mô hình học từ đánh giá điện thoại và quần áo; với ngành hàng khác, kết quả kém hơn.</p>
-    <p class="terms">Phi thương mại, phục vụ nghiên cứu.</p>
+  <footer class="bar foot" id="model-notice">
+    <p role="status"><span id="model-text">Đang mở trang…</span></p>
+    <progress id="model-bar" max="100" value="0" aria-label="Tiến độ tải mô hình" hidden></progress>
+    <button type="button" id="retry" hidden>Tải lại</button>
+    <p class="terms">Phi thương mại, phục vụ nghiên cứu</p>
   </footer>
-  <noscript><p class="notice">Trang cần JavaScript để đọc đánh giá ngay trên máy của bạn.</p></noscript>
+
+  <dialog id="about" aria-labelledby="about-title">
+    <div class="pane-head">
+      <h2 id="about-title">Cách đo và giới hạn</h2>
+      <button type="button" id="about-close">Đóng</button>
+    </div>
+    <div class="prose">
+      <p>Một bộ gán nhãn đọc từng chữ, đánh dấu đoạn nào nói về khía cạnh nào và là khen, chê hay trung lập. Nó chạy trong trình duyệt của bạn.</p>
+      <table>
+        <caption>Điểm F1 trên phần chấm cuối, mở một lần. Đúng nghĩa là đúng cả khía cạnh lẫn khen chê.</caption>
+        <thead><tr><th scope="col">Đánh giá về</th><th scope="col">Mô hình này</th><th scope="col">TF-IDF</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Điện thoại</th><td id="f1-phone"></td><td>73,4</td></tr>
+          <tr><th scope="row">Quần áo</th><td id="f1-clothing"></td><td>75,1</td></tr>
+        </tbody>
+      </table>
+      <h3>Trước khi tin một con số</h3>
+      <ul>
+        <li>Máy đọc sai là chuyện có thật. Hãy bấm vào con số và đọc câu gốc trước khi quyết định.</li>
+        <li>Mô hình học từ đánh giá điện thoại và quần áo. Với ngành hàng khác, kết quả kém hơn.</li>
+        <li>Dòng có hơn một phần năm số chữ lạ thì không chấm. Trong 36 dòng thử không phải đánh giá sản phẩm, vẫn có 7 dòng bị chấm nhầm.</li>
+        <li>Một đánh giá chỉ tính một lần cho mỗi khía cạnh, dù nhắc bao nhiêu lần.</li>
+      </ul>
+      <p>Mô hình và bộ từ học từ dữ liệu chỉ dành cho nghiên cứu, nên trang này phi thương mại.</p>
+    </div>
+  </dialog>
+
+  <div class="dropping" id="dropping" hidden><p>Thả tệp .txt hoặc .csv để đọc</p></div>
+  <svg hidden>
+    <symbol id="up" viewBox="0 0 12 12"><path d="M6 2.5 10.5 9.5H1.5z"/></symbol>
+    <symbol id="down" viewBox="0 0 12 12"><path d="M6 9.5 1.5 2.5h9z"/></symbol>
+    <symbol id="flat" viewBox="0 0 12 12"><path d="M1.5 5h9v2h-9z"/></symbol>
+    <symbol id="cross" viewBox="0 0 12 12"><path d="M2.5 2.5l7 7m0-7l-7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  </svg>
+  <noscript><p class="note">Trang cần JavaScript để đọc đánh giá ngay trên máy của bạn.</p></noscript>
 </body>
 </html>
