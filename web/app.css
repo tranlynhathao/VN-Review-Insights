@@ -177,7 +177,7 @@ progress::-moz-progress-bar { background: var(--blue); }
 mark { background: var(--face); color: var(--text); padding: .02em .22em .08em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 
 /* clauses on their way from the pasted text to their place */
-#flight { position: absolute; inset: 0; pointer-events: none; z-index: 5; }
+#flight { position: absolute; inset: 0; pointer-events: none; z-index: 5; overflow-x: clip; }
 #flight span { position: absolute; left: 0; top: 0; font-weight: 600; line-height: 1.24; white-space: nowrap; transform-origin: 0 0; }
 footer { margin-top: 2.6rem; background: var(--ink); color: #fff; padding: 1.3rem var(--edge) 1.8rem; }
 footer p { max-width: 62rem; }
