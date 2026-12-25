@@ -120,7 +120,7 @@ h1 { display: flex; height: clamp(9.5rem, 17vw, 15rem); line-height: 1; }
 
 .input { display: grid; grid-template-columns: 17rem minmax(0, 1fr) 19rem; gap: 1.2rem 2.6rem; padding: 1.5rem var(--edge) 1.9rem; align-items: start; }
 .input h2 { font-size: 1.35rem; line-height: 1.25; margin-bottom: .4rem; }
-textarea { display: block; width: 100%; border: 0; border-bottom: 3px solid var(--ink); border-radius: 0; padding: .1rem 0 .5rem; resize: vertical; background: none; font-size: 1.125rem; line-height: 1.5; }
+textarea { display: block; width: 100%; border: 0; border-bottom: 3px solid var(--ink); border-radius: 0; padding: .1rem 0 0; resize: vertical; background: none; font-size: 1.125rem; line-height: 1.5; }
 textarea::placeholder { color: #55578a; opacity: 1; }
 textarea:focus-visible { outline: none; border-color: var(--blue); }
 .drop.over { outline: 4px dashed var(--blue); outline-offset: .5rem; }
