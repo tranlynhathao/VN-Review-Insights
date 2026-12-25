@@ -1,0 +1,6 @@
+Non-commercial, for research only.
+
+The model weights and vocabulary served by this page are learnt from UIT-ViSD4SA and ViCloABSA, which are for research
+use. The code of the page is under the Apache License 2.0, which does not apply to the weights.
+
+The model is a word tagger fine-tuned from NlpHUST/electra-base-vn (Apache-2.0).

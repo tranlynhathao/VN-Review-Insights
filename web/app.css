@@ -1,0 +1,198 @@
+@font-face {
+  font-family: 'Dela Gothic One';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/dela-vietnamese.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: 'Dela Gothic One';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/dela-latin-ext.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Dela Gothic One';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/dela-latin.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Reddit Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/reddit400-vietnamese.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: 'Reddit Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/reddit400-latin-ext.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Reddit Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/reddit400-latin.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Reddit Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("fonts/reddit600-vietnamese.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: 'Reddit Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("fonts/reddit600-latin-ext.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Reddit Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("fonts/reddit600-latin.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Reddit Sans';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("fonts/reddit800-vietnamese.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: 'Reddit Sans';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("fonts/reddit800-latin-ext.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Reddit Sans';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("fonts/reddit800-latin.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root { --pink: #ff8fb8; --blue: #2743c6; --both: #27266f; --ink: #17184f; --paper: #fff; --edge: clamp(1rem, 2.4vw, 2.4rem); }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.0625rem/1.45 "Reddit Sans", system-ui, sans-serif; overflow-x: clip; }
+h1, h2, h3, .name, .count { font-family: "Dela Gothic One", "Arial Black", sans-serif; font-weight: 400; }
+h1, h2, h3, p, ol, ul { margin: 0; }
+ol, ul { padding: 0; list-style: none; }
+p { text-wrap: pretty; }
+button, select, textarea { font: inherit; color: inherit; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.positive { --face: var(--pink); --text: var(--ink); }
+.negative { --face: var(--blue); --text: #fff; }
+.neutral { --face: var(--both); --text: #fff; }
+
+/* the title is itself the first band: all praise against all complaint */
+h1 { display: flex; height: clamp(9.5rem, 17vw, 15rem); line-height: 1; }
+.ink { flex: var(--share, 1) 1 0; min-width: 0; display: flex; align-items: flex-end; background: var(--face); color: var(--text); overflow: hidden; transition: flex-grow .9s cubic-bezier(.3, .8, .2, 1); }
+.ink.neutral { --share: 0; }
+.ink b { font-weight: 400; white-space: nowrap; font-size: var(--size, 4rem); line-height: 1.12; padding: 0 var(--edge); margin-bottom: var(--drop, 0); transition: font-size .9s cubic-bezier(.3, .8, .2, 1), margin .9s cubic-bezier(.3, .8, .2, 1); }
+.ink.negative { justify-content: flex-end; }
+
+.input { display: grid; grid-template-columns: 17rem minmax(0, 1fr) 19rem; gap: 1.2rem 2.6rem; padding: 1.5rem var(--edge) 1.9rem; align-items: start; }
+.input h2 { font-size: 1.35rem; line-height: 1.25; margin-bottom: .4rem; }
+textarea { display: block; width: 100%; border: 0; border-bottom: 3px solid var(--ink); border-radius: 0; padding: .1rem 0 .5rem; resize: vertical; background: none; font-size: 1.125rem; line-height: 1.5; }
+textarea::placeholder { color: #55578a; opacity: 1; }
+textarea:focus-visible { outline: none; border-color: var(--blue); }
+.drop.over { outline: 4px dashed var(--blue); outline-offset: .5rem; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.3rem; margin-top: .8rem; }
+button, .file { cursor: pointer; }
+.actions button, .file, #export, #retry, #more, #close { background: none; border: 0; padding: .3rem 0; font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .25em; }
+.actions .primary { background: var(--ink); color: #fff; padding: .55rem 1.1rem; text-decoration: none; }
+.actions button:hover, .file:hover, #export:hover, #retry:hover, #more:hover, #close:hover { color: var(--blue); }
+.actions .primary:hover { background: var(--blue); color: #fff; }
+.file input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.file:has(:focus-visible) { outline: 3px solid var(--ink); outline-offset: 3px; }
+select { border: 2px solid var(--ink); border-radius: 0; background: #fff; padding: .25rem .4rem; max-width: 12rem; }
+.status { font-weight: 600; }
+.notice { font-size: .9375rem; line-height: 1.4; }
+.notice .terms { margin-top: .4rem; font-weight: 600; }
+progress { appearance: none; width: 100%; height: .5rem; border: 0; margin-top: .4rem; background: #dfe2f6; }
+progress::-webkit-progress-bar { background: #dfe2f6; }
+progress::-webkit-progress-value { background: var(--blue); }
+progress::-moz-progress-bar { background: var(--blue); }
+
+.results-head { display: grid; grid-template-columns: 17rem minmax(0, 1fr) auto; gap: .3rem 2.6rem; align-items: baseline; padding: 0 var(--edge) .8rem; }
+.results-head h2 { font-size: 1.35rem; line-height: 1.25; }
+#rows > li { display: grid; grid-template-columns: 17rem minmax(0, 1fr); gap: 0 2.6rem; padding-left: var(--edge); }
+.name { font-size: 1.7rem; line-height: 1.15; align-self: center; text-wrap: balance; }
+.band { display: flex; height: var(--tall); border-top: 2px solid var(--paper); }
+.side { --pad: .8rem; flex: var(--count) 1 0; min-width: 2.9rem; display: flex; gap: .9rem; align-items: center; border: 0; border-radius: 0; background: var(--face); color: var(--text); padding: .35rem 0; text-align: left; overflow: hidden; }
+.side.neutral { justify-content: center; }
+.side.negative { flex-direction: row-reverse; }
+/* The inner space sits on the children: padding on the part itself would be added before the width is shared out. */
+.count { font-size: 2rem; line-height: 1; margin-left: var(--pad); }
+.negative .count { margin: 0 var(--pad) 0 0; }
+.neutral .count { margin: 0; }
+.words { margin-right: var(--pad); flex: 1; min-width: 0; height: 100%; overflow: hidden; font-weight: 600; line-height: 1.24; display: flex; align-items: center; }
+.words > span { width: 100%; }
+.negative .words { text-align: right; margin: 0 0 0 var(--pad); }
+.clause + .clause::before { content: " / "; opacity: .55; }
+.side:hover .clause:hover { text-decoration: underline; text-decoration-thickness: .09em; text-underline-offset: .14em; }
+.side:focus-visible { outline: 4px solid var(--ink); outline-offset: -6px; }
+.side.negative:focus-visible, .side.neutral:focus-visible { outline-color: #fff; }
+.side[aria-expanded=true] { box-shadow: inset 0 -.5rem 0 var(--ink); }
+.side.negative[aria-expanded=true], .side.neutral[aria-expanded=true] { box-shadow: inset 0 -.5rem 0 var(--pink); }
+.landing .clause { opacity: 0; }
+.silent { padding: .9rem var(--edge) 0; }
+
+#evidence { grid-column: 2; padding: 1.1rem var(--edge) 1.8rem 0; }
+.evidence-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: .6rem; }
+#evidence h3 { font-size: 1.35rem; line-height: 1.25; outline-offset: 6px; }
+#quotes { columns: 24rem; column-gap: 2.6rem; }
+#quotes li { break-inside: avoid; padding: .35rem 0 .6rem; font-size: 1.125rem; }
+#quotes .line { font-size: .9rem; color: #45477f; }
+mark { background: var(--face); color: var(--text); padding: .02em .22em .08em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+
+/* clauses on their way from the pasted text to their place */
+#flight { position: absolute; inset: 0; pointer-events: none; z-index: 5; }
+#flight span { position: absolute; left: 0; top: 0; font-weight: 600; line-height: 1.24; white-space: nowrap; transform-origin: 0 0; }
+footer { margin-top: 2.6rem; background: var(--ink); color: #fff; padding: 1.3rem var(--edge) 1.8rem; }
+footer p { max-width: 62rem; }
+footer .terms { margin-top: .4rem; font-weight: 600; }
+
+@media (max-width: 1100px) {
+  .input { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .results-head { grid-template-columns: minmax(0, 1fr); }
+  .results-head button { justify-self: start; }
+  #rows > li { display: block; padding: .7rem 0 0; }
+  .name { font-size: 1.35rem; padding: 0 var(--edge) .25rem; }
+  #evidence { padding-left: var(--edge); }
+}
+@media (max-width: 620px) {
+  h1 { height: 11.5rem; }
+  .ink.positive b { white-space: normal; }
+  .side { --pad: .55rem; padding: .3rem 0; gap: .5rem; }
+  .count { font-size: 1.6rem; }
+  #quotes { columns: auto; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

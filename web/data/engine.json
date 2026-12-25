@@ -1,0 +1,80 @@
+{
+ "engine": "tagger",
+ "folder": "models/tagger/",
+ "test_pair_micro_f1": {
+  "phone": 0.8192,
+  "clothing": 0.8348
+ },
+ "files": [
+  {
+   "path": "models/tagger/tagger.json",
+   "bytes": 1519,
+   "sha256": "c9e9fdc23d3ef3464ac1c2f8c9451e3545037f66923f36efc79ee60354ba379b",
+   "parts": [
+    {
+     "path": "models/tagger/tagger.json",
+     "bytes": 1519,
+     "sha256": "c9e9fdc23d3ef3464ac1c2f8c9451e3545037f66923f36efc79ee60354ba379b"
+    }
+   ]
+  },
+  {
+   "path": "models/tagger/tokenizer.json",
+   "bytes": 1394857,
+   "sha256": "5166e09320d5dea01a72734268a6136a5d53f2fe55980b6ba0fc19db6e003f72",
+   "parts": [
+    {
+     "path": "models/tagger/tokenizer.json",
+     "bytes": 1394857,
+     "sha256": "5166e09320d5dea01a72734268a6136a5d53f2fe55980b6ba0fc19db6e003f72"
+    }
+   ]
+  },
+  {
+   "path": "models/tagger/tokenizer_config.json",
+   "bytes": 378,
+   "sha256": "5bc0d1f9b9f0033b4afae0f2d3986dcb36803833ac465f10db1db2d77b0e6353",
+   "parts": [
+    {
+     "path": "models/tagger/tokenizer_config.json",
+     "bytes": 378,
+     "sha256": "5bc0d1f9b9f0033b4afae0f2d3986dcb36803833ac465f10db1db2d77b0e6353"
+    }
+   ]
+  },
+  {
+   "path": "models/tagger/model.int8.onnx",
+   "bytes": 134320297,
+   "sha256": "7cfce272bd096697373103ef77ad002a790e2642eb604ab02ca22862a41e61ad",
+   "parts": [
+    {
+     "path": "models/tagger/model.int8.onnx.part00",
+     "bytes": 47185920,
+     "sha256": "7491ab3a27c1367442dd05d284f1d22822c3f3f68e8c6e88507320f3f77053cf"
+    },
+    {
+     "path": "models/tagger/model.int8.onnx.part01",
+     "bytes": 47185920,
+     "sha256": "aac33c2440fc5daa6e2e1aeb122702f8475031a3b4fc9d1c136046b07d37e5c7"
+    },
+    {
+     "path": "models/tagger/model.int8.onnx.part02",
+     "bytes": 39948457,
+     "sha256": "50c184cfab939956384eb5ed1ab4aeddcd6777ead336603be0bdbdea4ef5d7be"
+    }
+   ]
+  },
+  {
+   "path": "vendor/ort-wasm-simd-threaded.wasm",
+   "bytes": 14848852,
+   "sha256": "4b884c203b0fa48d057be3332c65513ff85aa3c5bddd6946acc0fab7ecda001d",
+   "parts": [
+    {
+     "path": "vendor/ort-wasm-simd-threaded.wasm",
+     "bytes": 14848852,
+     "sha256": "4b884c203b0fa48d057be3332c65513ff85aa3c5bddd6946acc0fab7ecda001d"
+    }
+   ]
+  }
+ ]
+}
