@@ -1,0 +1,73 @@
+part	kind	text
+choose	food	Phở ở đây nước dùng ngọt thanh, thịt mềm nhưng chờ hơi lâu
+choose	food	Bún chả ngon, nước chấm vừa miệng, rau sống tươi
+choose	food	Quán cà phê yên tĩnh, bánh ngọt hơi khô
+choose	food	Lẩu thái cay quá, hải sản không tươi
+choose	food	Cơm tấm sườn nướng thơm, mỡ hành béo
+choose	food	Trà sữa ngọt gắt, trân châu bị cứng
+choose	food	Bánh mì giòn, pate béo, ăn sáng rất hợp
+choose	food	Gà rán nguội ngắt, khoai tây ỉu
+choose	hotel	Khách sạn sạch sẽ, nhân viên lễ tân thân thiện
+choose	hotel	Phòng rộng, giường êm, view nhìn ra biển
+choose	hotel	Bữa sáng nghèo nàn, hồ bơi đóng cửa
+choose	hotel	Homestay gần chợ đêm, chủ nhà vui tính
+choose	hotel	Phòng ẩm mốc, điều hòa kêu to cả đêm
+choose	film	Phim hay, diễn viên đóng đạt nhưng kết hơi vội
+choose	film	Cuốn sách này dịch khó hiểu, bìa bị cong
+choose	film	Bài hát mới của ca sĩ này nghe rất buồn
+choose	film	Trận đấu tối qua quá kịch tính, thủ môn xuất sắc
+choose	news	Hôm nay trời mưa to ở Hà Nội
+choose	news	Quốc hội thông qua luật bảo vệ dữ liệu cá nhân
+choose	news	Giá vàng sáng nay tăng thêm hai triệu đồng mỗi lượng
+choose	news	Thành phố khởi công tuyến metro số 2 vào tháng tới
+choose	news	Bão số 9 đổ bộ vào miền Trung, hàng nghìn hộ dân sơ tán
+choose	news	Con hổ săn mồi trong rừng
+choose	news	Giáo viên và học sinh cả nước bước vào kỳ thi tốt nghiệp
+choose	chat	Tối nay đi ăn không mọi người ơi
+choose	chat	Chúc mừng sinh nhật em, luôn vui vẻ nhé
+choose	chat	Mai mấy giờ họp vậy anh
+choose	chat	Con mèo nhà mình vừa đẻ bốn con
+choose	chat	Em đang học lớp 10 ở Đà Nẵng
+choose	junk	asdf qwer zxcv
+choose	junk	aaaaaaa bbbbbbb
+choose	junk	jkl; ;lkj uiop
+choose	junk	12345 67890
+choose	junk	lorem ipsum dolor sit amet
+choose	junk	xyz abc def ghi
+choose	junk	hhhhh kkkkk ddddd
+final	food	Mì quảng đậm đà, tôm to, đậu phộng rang thơm
+final	food	Quán nướng khói mù mịt, thịt ướp mặn
+final	food	Chè bưởi ngon, cùi giòn, nước cốt dừa béo
+final	food	Hủ tiếu nhạt, nước lèo nguội
+final	food	Pizza đế mỏng, phô mai kéo sợi, sốt cà chua chua nhẹ
+final	food	Sushi tươi, cá hồi béo, wasabi cay nồng
+final	food	Xôi gà dẻo, hành phi thơm
+final	food	Nhà hàng ồn ào, món ăn lên chậm
+final	hotel	Resort có bãi biển riêng, cây xanh nhiều
+final	hotel	Khăn tắm cũ, nhà vệ sinh có mùi
+final	hotel	Lễ tân nhận phòng chậm, phải chờ hai tiếng
+final	hotel	Phòng nhìn ra núi, buổi sáng nhiều sương
+final	hotel	Khu nghỉ dưỡng yên tĩnh, đồ ăn sáng đa dạng
+final	film	Bộ phim có kịch bản nhạt, âm nhạc thì tuyệt
+final	film	Truyện tranh vẽ đẹp, cốt truyện lôi cuốn
+final	film	Vở kịch hôm qua làm cả khán phòng khóc
+final	film	Đội tuyển thắng đậm, tiền đạo ghi ba bàn
+final	news	Nhiệt độ ở Sa Pa xuống dưới 5 độ C
+final	news	Ngân hàng nhà nước giảm lãi suất điều hành
+final	news	Tàu chở hàng mắc cạn ngoài khơi Vũng Tàu
+final	news	Các nhà khoa học tìm thấy loài ếch mới ở Tây Nguyên
+final	news	Ủy ban nhân dân tỉnh họp về quy hoạch đất đai
+final	news	Nông dân được mùa sầu riêng, xuất khẩu tăng mạnh
+final	news	Chiến tranh thế giới thứ hai kết thúc năm 1945
+final	chat	Chị ơi cho em hỏi đường ra bến xe
+final	chat	Cuối tuần này cả nhà về quê ngoại
+final	chat	Bé nhà mình biết đi rồi, mừng quá
+final	chat	Thầy giáo dạy toán rất nghiêm
+final	chat	Hôm qua mình ngủ quên nên lỡ chuyến bay
+final	junk	qwerty uiop asdfgh
+final	junk	zzz xxx ccc vvv
+final	junk	fgh rty vbn
+final	junk	0987 6543 2100
+final	junk	blah blah foo bar
+final	junk	ưưưư ơơơơ êêêê
+final	junk	mnbv lkjh poiu ytre

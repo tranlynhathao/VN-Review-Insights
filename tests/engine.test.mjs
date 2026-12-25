@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { fromLines, readTable, column, summarize, summaryCsv } from '../web/lib/reviews.js';
+import { odd, vocabulary } from '../web/lib/known.js';
 import { decodeTags, splitWords, windows } from '../web/lib/tagger.js';
 
 const read = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
@@ -23,6 +24,15 @@ test('a review counts once however often it repeats a complaint', () => {
   assert.equal(summary.rows[0].negative.size, 1);
   assert.equal(summary.silent, 1);
   assert.match(summaryCsv(summary), /"Pin và sạc",0,1,0/);
+});
+
+test('lines with too many unknown words are left unjudged, reviews without accents are not', () => {
+  const known = vocabulary(read('../web/data/words.json').words);
+  for (const text of ['asdf qwer zxcv', 'Gà rán nguội ngắt, khoai tây ỉu', '12345 67890', '']) assert.equal(odd(text, known), true, text);
+  for (const text of ['Pin tụt nhanh quá', 'PIN TRÂU', 'pin tut nhanh qua, moi mua 1 tuan ma that vong', 'áo đẹp']) assert.equal(odd(text, known), false, text);
+  for (const text of read('../web/data/samples.json').reviews) assert.equal(odd(text, known), false, text);
+  const summary = summarize([{ text: 'x', spans: [], odd: true }, { text: 'y', spans: [] }]);
+  assert.equal(summary.silent, 1);
 });
 
 test('the tagger cuts text into the same words as Python', () => {

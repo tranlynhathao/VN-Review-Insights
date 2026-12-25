@@ -60,12 +60,16 @@ try {
     await page.click('#close');
     assert.equal(await page.isVisible('#evidence'), false);
 
-    await page.fill('#paste', 'Pin trâu lắm\nGiao hàng chậm quá <img src=x onerror=alert(1)>');
+    const long = 'Giao hàng chậm quá, shop không trả lời, máy thì đẹp, màn hình sáng rõ, pin dùng cả ngày, giá cũng rẻ';
+    await page.fill('#paste', `Pin trâu lắm\n${long} <img src=x onerror=alert(1)>\nasdf qwer <img src=x onerror=alert(1)>`);
     await page.click('#run');
-    await page.waitForFunction(() => document.querySelector('#results-title').textContent.startsWith('2 '), null, { timeout: 600000 });
+    await page.waitForFunction(() => document.querySelector('#results-title').textContent.startsWith('3 '), null, { timeout: 600000 });
     assert.ok(asked.some(heavy), 'own text is read with the model');
     assert.ok((await page.textContent('#model-text')).includes(`Đã tải mô hình (${size}, 100%)`));
     assert.doesNotMatch(await page.textContent('#source'), /tính sẵn/);
+    assert.match(await page.textContent('#odd-title'), /^1 dòng không chấm/, 'nonsense is left unjudged and shown');
+    await page.click('#odd-title');
+    assert.match(await page.locator('#odd-lines li').textContent(), /^asdf qwer/);
     for (const p of await page.locator('.side').all()) await p.locator('.count').click();
     assert.equal(await page.locator('#results img').count(), 0, 'review text is never parsed as HTML');
 

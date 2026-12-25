@@ -58,6 +58,8 @@ A quoted span counts when it overlaps the labelled one with IoU of at least 0.5.
 
 **Typing without accents** costs a little. On the development split, 8-bit natively: phones 0.827 as written, 0.773 without accents, 0.826 with short forms, 0.799 with typos; clothing 0.844, 0.802, 0.843, 0.820 (`eval/dev_neural.json`).
 
+**Lines that are no product review.** A tagger always finds something to tag: it called "asdf qwer zxcv" a complaint about speed. The page now leaves a line unjudged when more than one word in five is one it hardly met while learning, and lists those lines. The rule was chosen on 36 made-up lines and scored once on 36 others about food, hotels, films, news, small talk and nonsense: 28 of them were judged before, 7 with the rule. It also leaves out 34 of the 3,222 test reviews, about 1% (`eval/odd_lines.json`, `scripts/known_words.py`). The F1 scores above are without the rule.
+
 ## Speed
 
 Chromium on an M1 laptop with 16 GB, one WebAssembly thread, 200 development reviews (100 per domain), two runs (`scripts/measure_speed.mjs`): the model opened in 1.7 to 1.9 s with its files served from the same machine, so without download time, and read 3.7 to 3.8 reviews a second. The page kept drawing while it read (longest pause between frames 135 ms). Other work was running on the laptop, so an idle machine may be faster.
@@ -74,6 +76,7 @@ The restaurant and hotel sets of VLSP 2018 are not used: the organisers ask for 
 ## Limits
 
 - The two datasets cover phones and clothing. Other products will be read worse.
+- Some lines that are not product reviews are still judged, mostly about hotels and films: 7 of 36 in the test above.
 - One pass over 50 sampled reviews per dataset, not checked a second time, found a wrong or missing label in 5 (phones) and 6 (clothing) (`eval/label_audit.json`).
 - A second, comment-level annotation of the same phone reviews gives the identical set of pairs for only 46.8% of them (`eval/data.json`). Part of any model's error against these labels is disagreement between labellers.
 - One tag per word is enough for this data: the true dev labels, turned into tags and back, score 1.000 (phones) and 0.999 (clothing) on pair F1 (`eval/ceiling.json`).

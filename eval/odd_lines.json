@@ -1,0 +1,42 @@
+{
+ "choose": {
+  "lines": 36,
+  "judged_without_the_rule": 25,
+  "judged_with_the_rule": 3,
+  "still_judged": [
+   "Khách sạn sạch sẽ, nhân viên lễ tân thân thiện",
+   "Phim hay, diễn viên đóng đạt nhưng kết hơi vội",
+   "Chúc mừng sinh nhật em, luôn vui vẻ nhé"
+  ]
+ },
+ "final": {
+  "lines": 36,
+  "judged_without_the_rule": 28,
+  "judged_with_the_rule": 7,
+  "still_judged": [
+   "Khăn tắm cũ, nhà vệ sinh có mùi",
+   "Lễ tân nhận phòng chậm, phải chờ hai tiếng",
+   "Khu nghỉ dưỡng yên tĩnh, đồ ăn sáng đa dạng",
+   "Bộ phim có kịch bản nhạt, âm nhạc thì tuyệt",
+   "Nông dân được mùa sầu riêng, xuất khẩu tăng mạnh",
+   "Bé nhà mình biết đi rồi, mừng quá",
+   "Hôm qua mình ngủ quên nên lỡ chuyến bay"
+  ]
+ },
+ "phone_dev": {
+  "reviews": 1111,
+  "refused": 10
+ },
+ "phone_test": {
+  "reviews": 2224,
+  "refused": 23
+ },
+ "clothing_dev": {
+  "reviews": 999,
+  "refused": 8
+ },
+ "clothing_test": {
+  "reviews": 998,
+  "refused": 11
+ }
+}

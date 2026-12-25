@@ -60,8 +60,8 @@ export function column(table, index) {
 export function summarize(results) {
   const byAspect = new Map();
   let silent = 0;
-  results.forEach(({ spans }, review) => {
-    if (!spans.length) silent++;
+  results.forEach(({ spans, odd }, review) => {
+    if (!spans.length && !odd) silent++;
     for (const [start, end, aspect, sentiment] of spans) {
       let entry = byAspect.get(aspect);
       if (!entry) byAspect.set(aspect, entry = { aspect, positive: new Map(), neutral: new Map(), negative: new Map() });
