@@ -7,6 +7,9 @@ const ICONS = { positive: 'up', negative: 'down', neutral: 'flat' };
 const PAGE = 60;
 const number = new Intl.NumberFormat('vi-VN');
 
+// Only this one address parameter is for tests; links that were shared arrive with others.
+const DEV = new URLSearchParams(location.search).get('engine') === 'dev' ? '?engine=dev' : '';
+
 let worker;
 let asked = null; // the last texts sent, read again after the model is reloaded
 let broken = false;
@@ -112,7 +115,7 @@ async function describeModel() {
     const [engine, samples, found, learned] = await Promise.all(['data/engine.json', 'data/samples.json', 'data/sample-results.json', 'data/words.json'].map(json));
     model = engine;
     known = vocabulary(learned.words);
-    if (found.model_sha256 === engine.files.find((f) => f.path.endsWith('.onnx')).sha256 && !location.search) {
+    if (found.model_sha256 === engine.files.find((f) => f.path.endsWith('.onnx')).sha256 && !DEV) {
       samples.reviews.forEach((text, i) => ready.set(text, found.results[i].spans));
     }
     const size = engine.files.reduce((sum, file) => sum + file.bytes, 0);
@@ -127,7 +130,7 @@ async function describeModel() {
 function start() {
   worker?.terminate();
   modelState('Đang tải mô hình…', 0);
-  worker = new Worker(new URL('./lib/worker.js' + location.search, import.meta.url), { type: 'module' });
+  worker = new Worker(new URL('./lib/worker.js' + DEV, import.meta.url), { type: 'module' });
   worker.onmessage = listen;
   worker.onerror = () => failed('không mở được phần đọc');
   if (asked) {

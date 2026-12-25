@@ -25,7 +25,7 @@ try {
     page.on('console', (m) => m.type() === 'error' && problems.push(m.text()));
     page.on('request', (r) => !r.url().startsWith(origin) && !r.url().startsWith('blob:') && outside.push(r.url()));
 
-    await page.goto(origin);
+    await page.goto(`${origin}/?fbclid=shared`); // as a link opened from a social network
     await page.waitForSelector('#rows tr');
     assert.ok((await page.textContent('#model-notice')).includes(`cần tải mô hình ${size} một lần`), 'the size is named before anything is fetched');
     assert.match(await page.textContent('#model-notice'), /phi thương mại, phục vụ nghiên cứu/i);
