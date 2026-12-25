@@ -1,3 +1,4 @@
+import { odd, vocabulary } from './lib/known.js';
 import { ASPECT_NAMES, LIMIT, column, fromLines, readTable, summarize, summaryCsv } from './lib/reviews.js';
 
 const $ = (id) => document.getElementById(id);
@@ -15,6 +16,7 @@ let table = null;
 let summary = null;
 let results = [];
 let model = null; // data/engine.json
+let known = null; // the words the model has learned
 const ready = new Map(); // sample review -> the spans this model found, computed beforehand
 let source = '';
 let selected = null; // the open part: aspect, sentiment and the review to show first
@@ -57,7 +59,7 @@ async function analyze(texts, label) {
 }
 
 function show(found) {
-  results = found;
+  results = found.map((r) => (known && odd(r.text, known) ? { text: r.text, spans: [], odd: true } : r));
   summary = summarize(results);
   say('');
   render();
@@ -102,8 +104,9 @@ function score() {
 async function describeModel() {
   const json = async (path) => (await fetch(path)).json();
   try {
-    const [engine, samples, found] = await Promise.all(['data/engine.json', 'data/samples.json', 'data/sample-results.json'].map(json));
+    const [engine, samples, found, learned] = await Promise.all(['data/engine.json', 'data/samples.json', 'data/sample-results.json', 'data/words.json'].map(json));
     model = engine;
+    known = vocabulary(learned.words);
     if (found.model_sha256 === engine.files.find((f) => f.path.endsWith('.onnx')).sha256 && !location.search) {
       samples.reviews.forEach((text, i) => ready.set(text, found.results[i].spans));
     }
@@ -226,6 +229,10 @@ function render(move = true) {
   $('rows').querySelectorAll('.words').forEach(fit);
   $('silent').textContent = !summary.rows.length ? 'Chưa thấy lời khen chê nào.'
     : summary.silent ? `${number.format(summary.silent)} đánh giá không thấy khía cạnh nào.` : '';
+  const left = results.filter((r) => r.odd);
+  $('odd').hidden = !left.length;
+  $('odd-title').textContent = `${number.format(left.length)} dòng không chấm vì có quá nhiều chữ mô hình chưa học`;
+  $('odd-lines').replaceChildren(...left.slice(0, 50).map((r) => element('li', { textContent: r.text })));
   masthead();
   if (move && !calm.matches) fly();
 }

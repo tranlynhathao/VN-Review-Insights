@@ -9,7 +9,8 @@ served by the page (web/models/tagger/), because they are learnt from:
     for research purposes.
   - ViCloABSA (https://github.com/quochungvnu24/ViCloABSA): research purposes only, no commercial use.
 The Apache License above does not apply to the weights.
-The same holds for web/data/sample-results.json, which is what those weights read on the page's sample reviews.
+The same holds for web/data/sample-results.json, which is what those weights read on the page's sample reviews, and for
+web/data/words.json, the words that are common in the training reviews.
 
 The served model is a word tagger fine-tuned from NlpHUST/electra-base-vn (Apache-2.0, revision
 e52ff405b922a64778f843d0c75f4df7147fcdfa), stored with 8-bit weights.

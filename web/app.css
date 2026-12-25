@@ -164,6 +164,9 @@ progress::-moz-progress-bar { background: var(--blue); }
 .side.negative[aria-expanded=true], .side.neutral[aria-expanded=true] { box-shadow: inset 0 -.5rem 0 var(--pink); }
 .landing .clause { opacity: 0; }
 .silent { padding: .9rem var(--edge) 0; }
+.silent summary { cursor: pointer; width: fit-content; min-height: 1.75rem; }
+.silent p, .silent ul { margin: .5rem 0 0; }
+.silent ul { padding-left: 1.2rem; overflow-wrap: anywhere; }
 
 #evidence { grid-column: 2; padding: 1.1rem var(--edge) 1.8rem 0; }
 .evidence-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: .6rem; }
@@ -174,7 +177,7 @@ progress::-moz-progress-bar { background: var(--blue); }
 mark { background: var(--face); color: var(--text); padding: .02em .22em .08em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 
 /* clauses on their way from the pasted text to their place */
-#flight { position: absolute; inset: 0; pointer-events: none; z-index: 5; }
+#flight { position: absolute; inset: 0; pointer-events: none; z-index: 5; overflow-x: clip; }
 #flight span { position: absolute; left: 0; top: 0; font-weight: 600; line-height: 1.24; white-space: nowrap; transform-origin: 0 0; }
 footer { margin-top: 2.6rem; background: var(--ink); color: #fff; padding: 1.3rem var(--edge) 1.8rem; }
 footer p { max-width: 62rem; }
